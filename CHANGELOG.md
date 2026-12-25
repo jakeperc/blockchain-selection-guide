@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.4.2 — 2026-12-25
+
+The four entries 1.4.0 could not reconfirm, checked again, plus one new change. No rating or model score changes.
+
+- **Ripple's central-bank pilots** now carry their own dates and outcomes. Georgia's ran March 2024 to February 2025 (National
+  Bank of Georgia, fintech strategy); the bank reported further pilot work in October 2026 and expects no nationwide launch in
+  the coming years (AnewZ). Palau's stablecoin test ran in 2023 on the public XRP Ledger, not a private one, and a national
+  version would need new legislation (Palau Public Auditor, report 2025-005). Bhutan's status could not be confirmed.
+- **MediLedger**: the sale of its DSCSA product-verification system to NABP was announced in June 2023; the network now runs
+  contracts and chargebacks (Chronicled). The entry still described the old business.
+- **IBM Food Trust**: shown as "unconfirmed" in the use-case library. IBM's product page has redirected to its home page since
+  January 2025 (Internet Archive). No shutdown notice was found, so it is not marked dead and still counts as live in the case set.
+- **Spunta** reconfirmed in production. **Fixed:** the entry called it Bank-of-Italy-coordinated; ABI Lab's own page says ABI Lab
+  coordinates it.
+- **Hivemapper**: Bee Maps ended its agreement with the Hivemapper Foundation (announced 16 Jul 2026) and set its app's rewards
+  to switch from HONEY to USDC from August 2026 (Bee Maps).
+
 ## 1.4.1 — 2026-12-25
 
 - New address: `blockchain-selection.jakepercy.com`, served by GitHub Pages. The old address redirects.

@@ -10,11 +10,11 @@ const UC = [
   need:'Sometimes. The value is shared data governance among firms that don’t trust each other. If one brand controls the whole chain of custody, a database with signed entries is cheaper.',
   problem:'Multiple firms need one tamper-evident record of where goods came from and what happened to them — recalls, pharma serialization, food safety.',
   examples:[
-   ['live','IBM Food Trust — Walmart’s leafy-greens tracing on Fabric; recall lookups cut from days to seconds.'],
-   ['live','MediLedger — US pharma DSCSA compliance network on permissioned Ethereum.'],
+   ['unconfirmed','IBM Food Trust — Walmart’s leafy-greens tracing on Fabric; recall lookups cut from days to seconds. Current status unconfirmed: IBM’s product page has redirected to its home page since January 2025, with no shutdown notice found.'],
+   ['live','MediLedger — US pharma network on permissioned Ethereum. The sale of its DSCSA product-verification system to the pharmacy boards’ association (NABP) was announced in 2023; the network now handles contracts and chargebacks.'],
    ['dead','TradeLens (Maersk + IBM, Fabric) — real volume, shut down 2023 when rival carriers wouldn’t join a competitor’s platform.']],
   lesson:'The chain is the easy part. Getting competitors to fund and feed shared rails is what killed the flagship projects.',
-  cellNotes:{fabric:'The proven stack here: channels map cleanly onto supplier tiers; Walmart/IBM Food Trust is the reference deployment.', hedera:'Consensus Service gives cheap, high-volume event logging when you need a public timestamp trail rather than a full consortium.', besu:'MediLedger-style permissioned-EVM networks work; pick it when your team is EVM-native.', bitcoin:'Anchor batch hashes for tamper-evidence; not a data platform.', stellar:'Payments-optimized; wrong shape for custody trails.', xrpl:'Payments-optimized; wrong shape for custody trails.'}},
+  cellNotes:{fabric:'The proven stack here: channels map cleanly onto supplier tiers; Walmart/IBM Food Trust was the reference deployment, though its current status is unconfirmed.', hedera:'Consensus Service gives cheap, high-volume event logging when you need a public timestamp trail rather than a full consortium.', besu:'MediLedger-style permissioned-EVM networks work; pick it when your team is EVM-native.', bitcoin:'Anchor batch hashes for tamper-evidence; not a data platform.', stellar:'Payments-optimized; wrong shape for custody trails.', xrpl:'Payments-optimized; wrong shape for custody trails.'}},
 
  {id:'tradefi', kick:'Finance', title:'Trade finance & letters of credit',
   fits:[2,2,3,0,1,1,1,1,1],
@@ -68,7 +68,7 @@ const UC = [
   need:'Yes, in narrow form. The wins are specific back-office processes — reconciliation, intraday repo, collateral swaps — not a general “bank chain.”',
   problem:'Settle obligations between regulated institutions with delivery-versus-payment, shrinking reconciliation and freeing intraday liquidity.',
   examples:[
-   ['live','Spunta — Bank-of-Italy-coordinated interbank reconciliation on Corda, in production since 2020.'],
+   ['live','Spunta — Italian interbank reconciliation on Corda, coordinated by the banks’ research consortium ABI Lab, in production since March 2020.'],
    ['live','HQLAx — collateral ownership swaps across custodians. Built on Corda, now migrating to Canton (first securities-lending trade settled there Dec 2026).'],
    ['live','Kinexys Digital Assets — intraday repo on permissioned Ethereum at JPMorgan.'],
    ['pilot','Project Helvetia — Swiss National Bank wholesale CBDC settling real bond trades on SIX’s digital-asset platform; runs until at least June 2028.']],
@@ -112,7 +112,7 @@ const UC = [
   examples:[
    ['dead','Drex on Besu — Brazil’s CBDC pilot platform, switched off by the central bank in Nov 2025, reportedly over privacy and security. A redesign is planned.'],
    ['pilot','Project Helvetia — SNB wholesale CBDC on SIX’s platform (Corda), running until at least June 2028.'],
-   ['pilot','Ripple CBDC platform (private XRPL): Palau, Bhutan, Georgia pilots.'],
+   ['pilot','Ripple’s central-bank pilots — Georgia’s year-long digital lari pilot ended in February 2025; its central bank reported further pilot work in October 2026 and expects no nationwide launch in the coming years. Palau’s dollar stablecoin test ran in 2023 on the public XRP Ledger, and a national version would need new legislation. Bhutan’s, announced in 2021 on a private ledger, has no current status we could confirm.'],
    ['pilot','mBridge — custom EVM-compatible multi-CBDC platform; BIS withdrew in 2024, China, Hong Kong, Thailand and the UAE continued, and Saudi Arabia’s exit was reported in 2026.']],
   lesson:'China’s e-CNY runs on largely centralized custom infrastructure — a reminder that sovereigns adopt properties, not brands.',
   cellNotes:{besu:'Drex was the flagship here until Brazil’s central bank switched its Besu platform off in Nov 2025. Still workable for wholesale pilots, but the headline proof is gone.', xrpl:'Ripple productized a private-ledger variant specifically for small-state pilots.', bitcoin:'Philosophically opposite: CBDCs centralize what Bitcoin decentralizes.'}},
@@ -123,7 +123,7 @@ const UC = [
   problem:'Coordinate thousands of independent hardware operators — wireless hotspots, mapping dashcams, sensors — with programmatic rewards.',
   examples:[
    ['live','Helium — decentralized wireless; migrated its own L1 onto Solana in 2023.'],
-   ['live','Hivemapper — dashcam mapping network on Solana.']],
+   ['live','Hivemapper — dashcam mapping network on Solana. Bee Maps, the company behind its cameras, said in July 2026 that it had ended its agreement with the Hivemapper Foundation, and set its app’s driver rewards to switch from the HONEY token to USDC that August.']],
   lesson:'Helium abandoning its own chain for Solana is the category verdict: micro-rewards need cheap, fast, shared rails.',
   fieldnote:'Field note — I have deployed Helium hotspot infrastructure for clients; the economics reward coverage planning, not hardware collecting.',
   cellNotes:{solana:'The de-facto DePIN home: throughput and fees fit millions of tiny reward events.', fabric:'Permissioned membership defeats the open-participation premise.'}},
