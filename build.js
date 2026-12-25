@@ -26,7 +26,7 @@ const OUT = path.join(DIST, 'index.html');
  * Icon and manifest hrefs stay relative and need no edit.
  * ------------------------------------------------------------------------- */
 const SITE_URL = 'https://blockchain-selection.jakepercy.com/';
-const REVISED = '2026-12-24';
+const REVISED = '2026-12-25';
 
 /* ---- Manifest. Add new files here; numeric prefixes keep intent obvious. ---- */
 const STYLES = [

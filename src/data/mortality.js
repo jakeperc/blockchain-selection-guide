@@ -102,10 +102,10 @@ const CASES = [
   w:'One narrow function — collateral ownership swaps — with bilateral value from the first two participants.'},
  {n:'Kinexys',y0:2020,fate:'live',s:'Permissioned EVM · live',a:[0,0,2,1,0,1,0,1,3],
   w:'One bank, one P&L, one decision-maker. No consortium to hold together and nobody else’s budget to wait on.'},
- {n:'IBM Food Trust',y0:2018,fate:'live',s:'Fabric · live',a:[1,0,2,1,0,0,0,0,2],
+ {n:'IBM Food Trust',y0:2018,fate:'live',s:'Fabric · current status unconfirmed',a:[1,0,2,1,0,0,0,0,2],
   w:'An anchor buyer with enough purchasing power to require suppliers to join, solving the cold-start problem by fiat.'},
  {n:'MediLedger',y0:2017,fate:'live',s:'Permissioned EVM · live',a:[1,1,0,2,0,0,0,0,2],
-  w:'US pharma serialization law made participation compulsory. The regulatory mandate was the business model.'},
+  w:'US pharma serialization law made participation compulsory. The regulatory mandate was the business model; the sale of its DSCSA product-verification system to NABP was announced in 2023, and the network now runs contracts and chargebacks.'},
  {n:'The Coupon Bureau',y0:2020,fate:'live',s:'Hedera · live',a:[2,2,0,3,0,1,0,0,2],
   w:'An industry utility clearing one process under a mandated standard — the loyalty category’s only structural success.'}
 ];

@@ -37,7 +37,7 @@ const PF = [
   watch:'Smaller DeFi and liquidity surface than Ethereum or Solana. Fine for issuance and payments; thin for composability.'},
  {id:'xrpl', cx:'Minimal fees and no infrastructure to operate. Issued assets and payment history export cleanly; the dependencies to weigh are the validator-list trust model and how much of your corridor tooling assumes Ripple’s stack.', name:'XRP Ledger', code:'XRPL', cat:'pub',
   kv:{Type:'Public · federated', Consensus:'Consensus via validator lists (UNL)', Contracts:'Native DEX & issued assets · EVM sidechain (2025)', Privacy:'Transparent', Governance:'Ripple + community validators'},
-  best:'Payment corridors and issued-asset settlement — RLUSD (2024) — plus private-ledger CBDC pilots (Palau, Bhutan, Georgia).',
+  best:'Payment corridors and issued-asset settlement — RLUSD (2024) — plus central-bank pilots: Georgia’s first ended in 2025 and Palau’s ran in 2023, neither leading to a national launch so far; Bhutan’s, on a private ledger, has no confirmed current status.',
   watch:'Ecosystem concentration around Ripple. Understand the validator-list trust assumptions before you rely on them.'}
 ];
 const PFIDX = Object.fromEntries(PF.map((p,i)=>[p.id,i]));
