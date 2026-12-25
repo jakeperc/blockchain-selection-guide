@@ -31,4 +31,5 @@
 .dep .live::before{content:'● ';color:var(--green)}
 .dep .dead::before{content:'✕ ';color:var(--red);font-weight:700}
 .dep .pilot::before{content:'◐ ';color:var(--amber)}
+.dep .unconfirmed::before{content:'? ';color:var(--ink3);font-weight:700}
 .fieldnote{margin-top:13px;border-radius:var(--r-sm);background:var(--green-soft);padding:11px 14px;font-size:13px;color:var(--ink2);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 25%,transparent)}
