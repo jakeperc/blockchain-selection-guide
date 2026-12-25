@@ -254,3 +254,10 @@ evidence and the model can be read and checked. It is not open source.
 
 Not investment advice, not legal advice, and not a substitute for a real requirements
 analysis. Not affiliated with or endorsed by any platform named.
+
+## How it stays current
+
+- Once a month a scheduled routine checks whether any deployment, shutdown or status named in the guide has changed. If so, it drafts an update on a `refresh/<date>` branch; if not, it pushes nothing.
+- Every quarter it re-checks every named entry, and only then moves the revision date without other changes.
+- A draft goes live only when the owner merges it. A rating change needs its evidence in `CHANGELOG.md`.
+- `.github/workflows/freshness.yml` checks the live guide every day and fails when it is more than 100 days old.

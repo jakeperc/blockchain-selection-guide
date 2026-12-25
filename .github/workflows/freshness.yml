@@ -1,0 +1,22 @@
+# Once a day: reads the revision date the live guide is serving and fails if it is more than 100 days old.
+# Updates are drafted monthly when something changed, with a full re-check every quarter, so a failure means
+# runs were missed or a drafted update is waiting to be merged.
+name: freshness
+
+on:
+  schedule:
+    - cron: "47 13 * * *" # 13:47 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-guide-age:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node tools/live-age.js --max-days 100
