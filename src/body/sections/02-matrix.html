@@ -1,0 +1,32 @@
+<!-- 02 FIT MATRIX -->
+<section id="matrix">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Fit Matrix</h2></div>
+    <p class="sec-sub">Twelve problem classes against nine platforms. Ratings reflect production evidence and architectural fit, not marketing claims. Select any cell for the reasoning.</p>
+    <div class="mx-filters" id="mxFilters" role="group" aria-label="Filter platforms">
+      <button class="mx-filter on" data-f="all" aria-pressed="true">All platforms</button>
+      <button class="mx-filter" data-f="perm" aria-pressed="false">Permissioned</button>
+      <button class="mx-filter" data-f="pub" aria-pressed="false">Public</button>
+    </div>
+    <!-- Legend before the table: it is the key to the glyphs below it, so it
+         cannot sit underneath them. -->
+    <div class="mx-legend">
+      <span><b style="background:var(--accent)"></b><b style="background:color-mix(in srgb,var(--accent) 55%,transparent)"></b><b style="background:color-mix(in srgb,var(--accent) 22%,transparent)"></b> Heat = strength of fit</span>
+      <span><span class="dot3">●●●</span> Strong — proven in production</span>
+      <span><span class="dot2">●●</span> Viable — with caveats</span>
+      <span><span class="dot1">●</span> Weak</span>
+      <span><span class="dot0">○</span> Poor fit</span>
+    </div>
+    <div class="mx-layout">
+      <div class="mx-main">
+        <div class="mx-wrap" data-scroll="start">
+          <div class="mx-scroll" id="mxScroll"><table class="mx" id="mxTable" aria-describedby="mxNote"></table></div>
+        </div>
+        <p class="mx-swipe">Swipe the table sideways for all nine platforms →</p>
+      </div>
+      <div class="mx-side">
+        <div class="mx-note" id="mxNote" aria-live="polite"><span style="color:var(--ink3)">Select any cell to see why a rating is what it is.</span></div>
+      </div>
+    </div>
+  </div>
+</section>

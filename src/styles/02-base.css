@@ -1,0 +1,19 @@
+/* Reset, document defaults, layout container. */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+body{
+  font-family:var(--body);color:var(--ink);line-height:1.6;font-size:15.5px;
+  background:var(--paper);-webkit-font-smoothing:antialiased;
+}
+main,header.mast,footer{position:relative;z-index:1}
+nav.stick{z-index:50}
+body,.panel,.pf-card,.gy-card,.res-item,.wiz-opt,header.mast,nav.stick,footer,
+.memo,.mx-scroll,.mx-filter,table.mx td,table.mx th,.uc-body,.uc-head,.mopt,.mq,
+.mort-panel,.theme-toggle{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+button{font-family:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:none;box-shadow:0 0 0 3px var(--accent-ring);border-radius:var(--r-sm)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+@media(max-width:760px){.wrap{padding:0 16px}}

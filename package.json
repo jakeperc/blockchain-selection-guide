@@ -1,0 +1,26 @@
+{
+  "name": "enterprise-blockchain-selection-guide",
+  "version": "1.4.1",
+  "description": "Enterprise Blockchain Selection Guide — nine platforms, twelve problem classes, and a fourteen-case mortality model for enterprise blockchain platform selection.",
+  "author": "Jake Percy (https://jakepercy.com)",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "build:min": "node build.js --minify",
+    "dev": "node build.js --watch",
+    "test": "node build.js && node test/test.js",
+    "contrast": "node tools/contrast.js",
+    "calibrate": "node tools/calibrate.js",
+    "check": "node tools/contrast.js && node tools/calibrate.js",
+    "verify": "npm run check && npm test",
+    "og": "node tools/og-server.js",
+    "icons": "node tools/icons.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

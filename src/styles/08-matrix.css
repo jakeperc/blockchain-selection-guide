@@ -1,0 +1,61 @@
+/* ---------- matrix ---------- */
+.mx-filters{display:inline-flex;gap:2px;margin-bottom:16px;background:var(--card2);border:1px solid var(--rule);border-radius:10px;padding:3px;max-width:100%;overflow-x:auto}
+.mx-filters .mx-filter{white-space:nowrap;flex:none}
+.mx-filter{font-size:12.5px;font-weight:500;padding:6px 13px;border:none;border-radius:7px;background:transparent;color:var(--ink3)}
+.mx-filter:hover{color:var(--ink)}
+.mx-filter.on{background:var(--card);color:var(--ink);box-shadow:var(--sh-sm);font-weight:600}
+/* The scroller sits in a positioned wrapper so the right edge can carry a fade
+   that says "there is more table over here". JS clears it at the end of travel. */
+.mx-wrap{position:relative}
+.mx-wrap::after{
+  content:'';position:absolute;top:1px;right:1px;bottom:1px;width:46px;
+  pointer-events:none;border-radius:0 var(--r-lg) var(--r-lg) 0;
+  background:linear-gradient(90deg,transparent,var(--card));
+  opacity:1;transition:opacity .2s ease;
+}
+.mx-wrap[data-scroll="end"]::after{opacity:0}
+.mx-swipe{display:none}
+.mx-scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r-lg);background:var(--card);box-shadow:var(--sh-sm);-webkit-overflow-scrolling:touch}
+/* Fixed layout, deliberately. Under auto layout the label column swallowed the
+   surplus width — 446px of column for 196px of text — and squeezed the ratings,
+   which are the actual data. Fixed splits the remainder evenly across whatever
+   platform columns the filter leaves visible. First-row widths rule, so the
+   width below lives on th.uc. */
+table.mx{border-collapse:collapse;table-layout:fixed;width:100%;min-width:560px}
+table.mx th,table.mx td{text-align:center;font-size:13px;border:none;border-bottom:1px solid var(--rule-soft)}
+table.mx thead th{
+  font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.05em;
+  padding:13px 6px;background:var(--card2);position:sticky;top:0;z-index:3;
+  border-bottom:1px solid var(--rule);
+}
+table.mx thead th.uc{z-index:5}
+table.mx td.uc,table.mx th.uc{
+  position:sticky;left:0;background:var(--card);text-align:left;
+  padding:11px 14px;font-weight:550;font-size:13px;
+  z-index:2;border-right:1px solid var(--rule);
+}
+table.mx th.uc{width:230px}
+table.mx .ucl{display:block}
+table.mx thead th.uc{background:var(--card2)}
+table.mx tbody tr:hover td{background-color:var(--card2)}
+table.mx tbody tr:hover td.uc{background:var(--card2)}
+table.mx tbody tr:last-child td{border-bottom:none}
+table.mx td.cell{padding:0}
+table.mx td.cell button{
+  width:100%;height:46px;border:none;background:transparent;
+  font-family:var(--mono);font-size:12px;letter-spacing:1.5px;border-radius:0;
+}
+table.mx td.cell button:hover{background:var(--accent-soft)}
+table.mx td.cell button.sel{box-shadow:inset 0 0 0 2px var(--accent)}
+.dot3{color:var(--accent);font-weight:700}
+.dot2{color:var(--ink)}
+.dot1{color:var(--ink3)}
+.dot0{color:var(--ink3);opacity:.35}
+/* Table plus its reasoning panel. Flex column by default so the small-screen
+   rules can reorder the panel around the table with `order`; the desktop
+   two-column rail and both pinned treatments live in 15-responsive.css. */
+.mx-layout{display:flex;flex-direction:column}
+.mx-main,.mx-side{min-width:0}
+.mx-note{margin-top:14px;border:1px solid var(--rule);border-radius:var(--r);background:var(--card);padding:14px 17px;font-size:14px;min-height:54px;box-shadow:var(--sh-sm)}
+.mx-note .who{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.mx-legend{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 12px;font-family:var(--mono);font-size:11px;color:var(--ink3)}

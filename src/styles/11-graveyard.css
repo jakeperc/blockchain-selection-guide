@@ -1,0 +1,20 @@
+/* ---------- graveyard ---------- */
+.gy-intro{max-width:660px}
+.gy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:14px;margin-top:8px}
+.gy-card{border:1px solid var(--rule);border-radius:var(--r);background:var(--card);padding:14px 16px 15px;position:relative;box-shadow:var(--sh-sm)}
+.gy-card .stamp{position:static;font-size:11px;padding:4px 11px;float:right;margin:0 0 8px 12px;transform:none}
+.gy-name{font-family:var(--disp);font-weight:650;font-size:17.5px;letter-spacing:-.015em;padding-right:0}
+.gy-meta{font-family:var(--mono);font-size:10.5px;color:var(--ink3);margin:4px 0 9px;letter-spacing:.03em}
+.gy-card p{font-size:13.5px;color:var(--ink2)}
+.gy-src{
+  display:inline-block;margin-top:9px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.04em;color:var(--ink3);text-decoration:none;
+  border-bottom:1px solid var(--rule);padding-bottom:1px;
+}
+.gy-src:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.gy-lessons{margin-top:22px;border:1px solid var(--rule);border-radius:var(--r-lg);background:var(--card);padding:20px 22px 18px;box-shadow:var(--sh-sm)}
+.gy-lessons h3{font-family:var(--disp);font-weight:650;font-size:clamp(17px,2.6vw,21px);letter-spacing:-.02em;margin-bottom:10px}
+.gy-lessons ol{margin-left:20px;font-size:14px;color:var(--ink2);max-width:800px}
+.gy-lessons ol li{margin:9px 0;padding-left:5px}
+.gy-lessons ol li::marker{font-weight:600;color:var(--accent)}
+.gy-lessons ol li b{color:var(--ink)}

@@ -1,0 +1,18 @@
+/* ---------- platforms ---------- */
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.pf-card{border:1px solid var(--rule);border-radius:var(--r);background:var(--card);display:flex;flex-direction:column;box-shadow:var(--sh-sm);overflow:hidden}
+.pf-top{padding:14px 16px 12px;border-bottom:1px solid var(--rule-soft);display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pf-name{font-family:var(--disp);font-weight:650;font-size:18px;line-height:1.2;letter-spacing:-.015em}
+.pf-code{font-family:var(--mono);font-size:10px;color:var(--ink3);letter-spacing:.14em}
+.pf-body{padding:13px 16px 16px;font-size:13.5px;flex:1}
+.pf-kv{display:grid;grid-template-columns:92px 1fr;gap:6px 12px;margin-bottom:12px}
+.pf-kv .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);padding-top:3px}
+.pf-kv .v{color:var(--ink2)}
+.pf-best{color:var(--ink2)}
+.pf-best b{color:var(--ink)}
+.pf-watch{margin-top:9px;color:var(--ink2)}
+.pf-watch b{color:var(--red)}
+.pf-cx{margin-top:9px;padding-top:9px;border-top:1px solid var(--rule-soft);color:var(--ink2)}
+.pf-cx b{color:var(--ink)}
+/* A verdict link lands mid-grid among nine near-identical cards — say so. */
+.pf-card:target{box-shadow:0 0 0 3px var(--accent-ring),var(--sh-md)}

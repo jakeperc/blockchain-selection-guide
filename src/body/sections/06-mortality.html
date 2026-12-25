@@ -1,0 +1,47 @@
+<!-- 06 MORTALITY MODEL -->
+<section id="mortality">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Mortality Model</h2></div>
+    <p class="sec-sub">The graveyard above is history. This turns it into a check you can run before you sign. Nine questions, each one a trait that separated the projects that died from the ones still running — scored against fourteen documented cases. It scores your <em>structure</em>, not your technology choice.</p>
+    <div class="mort-wrap">
+      <div class="mort-qcol">
+        <!-- Phone-only running score. aria-hidden because it mirrors the panel's
+             live region below — announcing both would double every update. -->
+        <div class="mort-bar" aria-hidden="true">
+          <span class="mb-k">Risk</span>
+          <span class="mb-v" id="mortBarVal">0<small>/27</small></span>
+          <span class="mb-meter"><i id="mortBarNeedle"></i></span>
+          <span class="mb-p" id="mortBarProg">0/9</span>
+        </div>
+        <div class="mort-qs" id="mortQs"></div>
+      </div>
+      <div class="mort-side">
+        <div class="mort-panel">
+          <div class="mort-top">
+            <div><div class="lbl">Structural risk</div><div class="val" id="mortVal">— <small>/ 27</small></div></div>
+            <div class="mort-topr">
+              <div id="mortStamp"></div>
+              <button class="copylink" id="mortShare" hidden>⧉ Copy link to this result</button>
+            </div>
+          </div>
+          <div class="meter"><i id="mortNeedle"></i></div>
+          <div class="meter-ticks">
+            <span style="flex:0 0 32.1%">0–8 SURVIVOR</span>
+            <span style="flex:0 0 17.9%">9–13</span>
+            <span style="flex:0 0 21.4%">14–19</span>
+            <span style="flex:0 0 28.6%">20–27 GRAVEYARD</span>
+          </div>
+          <div class="mort-out" id="mortOut"></div>
+          <button class="mort-reset" id="mortReset" hidden>↺ Clear answers</button>
+          <button class="mort-reset mort-print" id="mortPrint" hidden>⎙ Print this assessment</button>
+        </div>
+      </div>
+    </div>
+    <div class="mort-basis">
+      <div id="calibStrip" class="ev"></div>
+      <div id="factorChart" class="ev"></div>
+      <b>How this is calibrated — and what it can't do.</b> Each project in the case set was coded against the same nine factors from public reporting. The seven failures scored a median of 21; the seven survivors, 8. That gap is the whole model. But this is fourteen hand-coded cases, not a statistical sample: they're the large, newsworthy projects that got written about, and I coded them myself. Treat the output as structured pattern-matching against precedent — a prompt for the questions worth asking — not a probability. Two honest caveats live inside the data: <b>CHESS Replacement</b> failed at 11, well inside the middle bands, and <b>Spunta</b> is alive at 10. Structure is not destiny. The model also excludes permissionless token networks, whose economics work differently.
+      <div class="bl"><span style="color:var(--red)">7 FAILURES · MEDIAN 21</span><span style="color:var(--green)">7 SURVIVORS · MEDIAN 8</span><span>9 FACTORS · MAX 27</span></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,228 @@
+/* ---------- small-screen overrides ----------
+   Loaded last so these win on specificity ties without !important. The desktop
+   layout is the default; everything here is a phone/tablet correction. */
+
+/* Nav height feeds scroll-padding and every sticky offset. Keep them in step —
+   a wrong value here hides section headings behind the bar. */
+:root{--nav-h:57px}
+
+/* iOS inflates text in landscape unless told not to. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + 12px)}
+
+/* Long unbroken strings (platform names, URLs) must not widen the page. */
+h1.title,h2,.uc-title,.pf-name,.gy-name,.mq-t,.res-item .rn{overflow-wrap:break-word}
+
+/* Keyboard users need a way past the nav; visible only when focused. */
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:100;
+  background:var(--accent);color:#fff;padding:10px 16px;border-radius:0 0 var(--r-sm) 0;
+  font-size:14px;font-weight:600;text-decoration:none;
+}
+.skip:focus{left:0}
+
+/* ---------- tap targets ----------
+   Everything interactive clears 44px on touch. Pointer-precise devices keep the
+   tighter desktop rhythm. Buttons do not inherit the body line-height, so pad
+   alone undershoots — min-height pins the result. */
+@media(hover:none){
+  :root{--nav-h:60px}
+  nav.stick a{padding:12px;margin:6px 1px}
+  nav.stick .theme-toggle{width:44px;height:44px}
+  .mx-filter{padding:9px 14px;min-height:44px}
+  .mopt{padding:12px;min-height:44px}
+  .wiz-back,.mort-reset{padding-top:14px;padding-bottom:14px}
+  .skip{padding:13px 16px}
+}
+
+/* ---------- the running-score bar ----------
+   Declared here, ahead of the breakpoint block that switches it on — the base
+   rule is same-specificity, so trailing it would silently win and keep the bar
+   hidden on the phones it exists for. */
+.mort-bar{display:none}
+.mb-k{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink3);flex:none;
+}
+.mb-v{
+  font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;line-height:1;flex:none;
+}
+.mb-v small{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--ink3);margin-left:2px}
+.mb-meter{
+  flex:1;min-width:40px;height:6px;border-radius:999px;position:relative;
+  background:linear-gradient(90deg,var(--green) 0 32.1%,var(--amber) 32.1% 50%,
+                                    var(--orange) 50% 71.4%,var(--red) 71.4% 100%);
+}
+.mb-meter i{
+  position:absolute;top:-3px;bottom:-3px;width:3px;border-radius:999px;
+  background:var(--ink);left:0;box-shadow:0 0 0 2px var(--card);
+  transition:left .3s cubic-bezier(.4,0,.2,1);
+}
+.mb-p{font-family:var(--mono);font-size:10.5px;color:var(--ink3);flex:none}
+
+/* ---------- fit matrix: the reasoning panel ----------
+   The note used to sit after the table in normal flow. The table alone is
+   ~750px tall against a 720px laptop viewport, and the legend sat between
+   them, so selecting a cell put its explanation ~700px below the cell that
+   earned it: the payoff for the page's most interactive element was never on
+   screen at the moment it fired. Clicking read as "nothing happened".
+   Desktop gives it a sticky rail beside the table; the two narrower bands
+   below pin it instead, above or below the table depending on what else is
+   already stuck to the top there. */
+@media(min-width:920px){
+  /* Default `stretch` alignment is load-bearing: a sticky element can only
+     travel inside its own parent's box, so `align-items:start` would shrink
+     the rail to the note's height and the note would scroll away with the
+     page. Stretched, the rail spans the table and the note has room to pin. */
+  .mx-layout{
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,24vw,300px);
+    gap:18px;
+  }
+  /* Nine rating columns plus a rail is tight. Take the width out of the label
+     column, not the ratings — those are the data. */
+  .mx-layout table.mx th.uc{width:186px}
+  .mx-side .mx-note{position:sticky;top:calc(var(--nav-h) + 14px);margin-top:0}
+}
+
+@media(max-width:919px){
+
+  /* ---- masthead ---- */
+  header.mast{padding:44px 0 32px}
+  .memo>div{padding:12px 16px}
+
+  /* ---- nav ----
+     The link row scrolls sideways; fade the trailing end so that reads as
+     scrollable rather than as a row that happens to be clipped. Only the right
+     edge — a left fade eats the first letter of the EBSG wordmark. */
+  nav.stick .row{
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);
+  }
+  nav.stick .brand{padding-right:12px;margin-right:2px}
+
+  /* ---- sections ---- */
+  section{padding:48px 0 4px}
+  .sec-sub{margin-bottom:22px}
+
+  /* ---- fit matrix ----
+     Nine columns will never fit a phone. Narrow the sticky label column so at
+     least three or four ratings are visible at rest, and say plainly that the
+     table scrolls. */
+  /* 144px still fits the longest problem class over three lines, and leaves
+     roughly four ratings on screen at rest instead of half of one. */
+  table.mx th.uc{width:144px}
+  table.mx td.uc,table.mx th.uc{padding:10px 11px;font-size:12.5px;line-height:1.3}
+  table.mx thead th{padding:12px 4px}
+  table.mx td.cell button{height:44px}
+  .mx-swipe{
+    display:block;margin-top:10px;font-family:var(--mono);font-size:10.5px;
+    letter-spacing:.05em;color:var(--ink3);
+  }
+  .mx-legend{gap:10px 16px;margin-bottom:10px}
+  /* No room for a rail. The panel moves above the table and pins under the
+     nav, so a tap anywhere in the table still answers on screen — the same
+     treatment the mortality score bar gets a few hundred pixels below. */
+  .mx-side{
+    order:-1;position:sticky;top:var(--nav-h);z-index:20;
+    background:var(--paper);padding-bottom:9px;
+  }
+  .mx-side .mx-note{margin-top:0;min-height:0}
+
+  /* ---- mortality ----
+     The panel cannot sit beside the questions here, and stacked it lands ~3000px
+     below them: you would answer nine questions with no feedback at all. A thin
+     sticky bar carries the running score instead, and completing the last
+     question scrolls the full diagnosis into view. */
+  .mort-bar{
+    display:flex;align-items:center;gap:11px;
+    position:sticky;top:var(--nav-h);z-index:30;
+    margin-bottom:12px;padding:9px 13px;
+    border:1px solid var(--rule);border-radius:var(--r);
+    background:var(--nav-bg);
+    -webkit-backdrop-filter:saturate(1.6) blur(12px);backdrop-filter:saturate(1.6) blur(12px);
+    box-shadow:var(--sh-sm);
+  }
+  .meter-ticks{font-size:9px;letter-spacing:0}
+  .mort-top .val{font-size:29px}
+  .mort-basis{padding:14px 16px}
+
+  /* ---- footer ---- */
+  footer{margin-top:56px;padding:26px 0 48px}
+}
+
+/* ---------- stacked matrix ----------
+   Below ~600px even the narrowed table would need sideways scrolling. Instead
+   of asking for that, each row restructures: the problem class takes its own
+   full-width line and the nine ratings become a strip beneath it. Nine cells
+   across a 375px phone is ~38px each — enough for the dots and the tap — and
+   the page never scrolls horizontally. The platform-code header row goes
+   sticky so the columns stay identifiable twelve rows deep. */
+@media(max-width:599px){
+  /* No overflow to manage: retire the scroller, the fade, and the swipe hint. */
+  .mx-scroll{overflow:visible}
+  .mx-wrap::after{display:none}
+  .mx-swipe{display:none}
+
+  table.mx,table.mx thead,table.mx tbody{display:block;min-width:0}
+  table.mx thead tr,table.mx tbody tr{display:flex;flex-wrap:wrap}
+
+  /* "Problem class" header cell has no column to head anymore. */
+  table.mx th.uc{display:none}
+  table.mx thead{
+    position:sticky;top:var(--nav-h);z-index:6;
+    background:var(--card2);border-bottom:1px solid var(--rule);
+    border-radius:var(--r-lg) var(--r-lg) 0 0;
+  }
+  table.mx thead th[data-pf]{
+    flex:1 1 0;min-width:0;padding:9px 0;
+    font-size:8.5px;letter-spacing:.02em;border-bottom:none;
+  }
+
+  /* Label line: full width, no sticky-column machinery. */
+  table.mx td.uc{
+    flex:0 0 100%;position:static;border-right:none;border-bottom:none;
+    padding:11px 13px 3px;
+  }
+  table.mx .ucl{width:auto}
+
+  /* Rating strip: nine equal cells, row rule carried by the tr so the label
+     and its ratings read as one unit. The 10% basis is load-bearing: at basis
+     0 the cells' hypothetical size is 0, so they "fit" on the label's 100%
+     line instead of wrapping, and flex-grow has no free space to hand out —
+     every cell renders 0px wide. Any real basis forces the wrap. */
+  table.mx td.cell{flex:1 1 10%;min-width:0;border-bottom:none}
+  table.mx td.cell button{height:42px;font-size:10.5px;letter-spacing:1px}
+  table.mx tbody tr{border-bottom:1px solid var(--rule-soft)}
+  table.mx tbody tr:last-child{border-bottom:none}
+
+  /* Back to a bottom sheet at this width. The stacked table pins its own
+     platform-code header under the nav, so the top-pinned panel used in the
+     band above would cover it — and tapping a cell high in a ~900px-tall
+     stacked table wants feedback where the thumb already is regardless.
+     Sticky rather than fixed, so it parks back into normal flow once the
+     reader scrolls past the section.
+
+     `display:contents` is the load-bearing part: sticky travels only inside
+     its own parent's box, and the rail wrapper is exactly as tall as the note
+     it holds. Dropping the wrapper's box promotes the note to a flex item of
+     .mx-layout, whose box spans the table — which is the travel room the
+     sheet needs. Same trap as the desktop rail, opposite fix. */
+  .mx-side{display:contents}
+  .mx-side .mx-note{
+    order:1;position:sticky;bottom:10px;z-index:20;
+    margin-top:12px;box-shadow:var(--sh-md);
+  }
+}
+
+@media(max-width:560px){
+  /* Two lines of title at 33px still fit 320px-wide devices; the memo grid and
+     the wizard need the extra breathing room more. */
+  .wiz-top,.wiz-body{padding-left:16px;padding-right:16px}
+  .res-verdict,.res-list,.res-note{padding-left:16px;padding-right:16px}
+  .gy-lessons{padding:16px 17px 14px}
+  .gy-lessons ol{margin-left:17px}
+  .mort-top{padding:12px 15px}
+  .mort-out{padding:14px 15px}
+  .meter{margin:0 15px}
+  .meter-ticks{padding:6px 15px 0}
+}

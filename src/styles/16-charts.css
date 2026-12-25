@@ -1,0 +1,143 @@
+/* ---------- evidence charts ----------
+   Shared language: .ev block = assertion title, how-to-read line, chart, and a
+   tap-detail note (same pattern as the matrix note). All positioning is
+   percentage-based; theming comes entirely from tokens. */
+.ev{margin:0 0 20px}
+.ev-t{font-family:var(--disp);font-weight:650;font-size:16px;letter-spacing:-.015em;line-height:1.3;color:var(--ink)}
+.ev-h{font-size:13px;color:var(--ink2);margin:4px 0 0;max-width:640px}
+.ev-dim{color:var(--ink3)}
+.ev-note{font-size:13px;color:var(--ink2);margin-top:10px;min-height:38px;line-height:1.55}
+.ev-note b{color:var(--ink)}
+.mort-basis .ev{padding-bottom:18px;border-bottom:1px solid var(--rule-soft);margin-bottom:18px}
+
+/* ---------- 1. calibration strip ---------- */
+.strip{position:relative;margin:34px 0 8px}
+.strip-lane{position:relative;height:46px}
+.sdot{
+  position:absolute;width:22px;height:22px;margin-left:-11px;border-radius:50%;
+  border:none;padding:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:10px;font-weight:700;line-height:1;
+  transition:transform .15s ease,box-shadow .15s ease;z-index:2;
+}
+.sdot::after{content:'';position:absolute;inset:-7px;border-radius:50%} /* touch halo */
+.lane-dead .sdot{bottom:calc(3px + var(--stk)*24px)}
+.lane-live .sdot{top:calc(3px + var(--stk)*24px)}
+.sdot.dead{color:var(--red);background:var(--red-soft);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--red) 45%,transparent)}
+.sdot.live{background:color-mix(in srgb,var(--green) 22%,transparent);box-shadow:inset 0 0 0 5.5px var(--green)}
+.sdot:hover{transform:scale(1.18)}
+.sdot.sel{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--red) 45%,transparent),0 0 0 3px var(--accent-ring)}
+.sdot.live.sel{box-shadow:inset 0 0 0 5.5px var(--green),0 0 0 3px var(--accent-ring)}
+
+.strip-axis{
+  position:relative;height:9px;border-radius:999px;
+  background:linear-gradient(90deg,var(--green) 0 32.1%,var(--amber) 32.1% 50%,var(--orange) 50% 71.4%,var(--red) 71.4% 100%);
+  opacity:.9;
+}
+.smed{position:absolute;top:-46px;bottom:-46px;width:0;border-left:2px dashed color-mix(in srgb,var(--green) 55%,transparent);z-index:1}
+.smed span{
+  position:absolute;bottom:-22px;left:0;transform:translateX(-50%);
+  font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--green);background:var(--card);border:1px solid var(--rule);border-radius:999px;
+  padding:2px 8px;white-space:nowrap;
+}
+.smed-d{border-left-color:color-mix(in srgb,var(--red) 55%,transparent)}
+.smed-d span{bottom:auto;top:-22px;color:var(--red)}
+.strip-you{position:absolute;top:-4px;transform:translateX(-50%);z-index:6;transition:left .45s cubic-bezier(.22,1,.36,1)}
+.strip-you::before{
+  content:'';display:block;width:15px;height:15px;margin:0 auto;
+  background:var(--accent);transform:rotate(45deg);border-radius:3.5px;
+  box-shadow:0 0 0 3px var(--card),var(--sh-sm);
+}
+.strip-you span{
+  display:block;margin-top:10px;font-family:var(--mono);font-size:9.5px;font-weight:700;
+  letter-spacing:.05em;color:var(--accent);background:var(--card);
+  box-shadow:inset 0 0 0 1px var(--accent-ring),var(--sh-sm);border-radius:999px;
+  padding:2px 9px;white-space:nowrap;width:max-content;margin-left:50%;transform:translateX(-50%);
+}
+.strip-scale{
+  display:flex;justify-content:space-between;margin-top:30px;
+  font-family:var(--mono);font-size:10px;color:var(--ink3);
+}
+
+/* ---------- 2. lifespan timeline ---------- */
+.ev-panel{
+  border:1px solid var(--rule);border-radius:var(--r-lg);background:var(--card);
+  box-shadow:var(--sh-sm);padding:18px 20px 14px;margin:0 0 24px;
+}
+.tl{margin-top:14px}
+.tl-years{display:grid;grid-template-columns:150px 1fr 58px;gap:12px;height:18px;margin-bottom:2px}
+.tl-yax{position:relative;display:block}
+.tl-yax span{
+  position:absolute;top:0;transform:translateX(-50%);
+  font-family:var(--mono);font-size:9.5px;color:var(--ink3);letter-spacing:.03em;
+}
+.tl-row{
+  display:grid;grid-template-columns:150px 1fr 58px;gap:12px;align-items:center;
+  width:100%;background:transparent;border:none;padding:6px 0;border-radius:var(--r-sm);
+  text-align:left;
+}
+.tl-row:hover{background:var(--card2)}
+.tl-row.sel{background:var(--accent-soft)}
+.tl-name{font-size:13px;font-weight:550;color:var(--ink);line-height:1.25}
+.tl-yrs{font-family:var(--mono);font-size:10px;color:var(--ink3);text-align:right;white-space:nowrap}
+.tl-track{position:relative;height:14px;display:block}
+.tl-track>i{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--rule-soft)}
+.tl-bar{position:absolute;top:3px;height:8px;border-radius:999px;z-index:1}
+.tl-bar.dead{background:color-mix(in srgb,var(--red) 62%,transparent)}
+.tl-bar.live{background:linear-gradient(90deg,var(--green) 30%,color-mix(in srgb,var(--green) 30%,transparent))}
+.tl-bar.nl{background:transparent;border:2px dashed color-mix(in srgb,var(--red) 62%,transparent);top:2px;height:6px}
+.tl-x{
+  position:absolute;top:-1px;transform:translateX(-38%);z-index:2;
+  font-family:var(--mono);font-size:11px;font-weight:700;color:var(--red);font-style:normal;
+}
+
+/* ---------- 3. factor dumbbells ---------- */
+.fk-dead{color:var(--red);font-weight:600}
+.fk-live{color:var(--green);font-weight:600}
+.fx{margin-top:12px}
+.fx-row{display:grid;grid-template-columns:158px 1fr 40px;gap:12px;align-items:center;padding:5px 0}
+.fx-k{font-size:12.5px;font-weight:550;color:var(--ink2);line-height:1.25}
+.fx-track{position:relative;height:18px;background:var(--card2);border-radius:999px;display:block}
+.fx-join{position:absolute;top:7px;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--red));opacity:.5}
+.fx-dot{position:absolute;top:3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}
+.fx-s{background:var(--green)}
+.fx-f{background:var(--red)}
+.fx-d{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--ink2);text-align:right}
+
+/* ---------- entrance animation ----------
+   Screen-only and reduced-motion-gated: print and assistive contexts always
+   get the final state. .ev-pre is the rewound state; charts.js removes it the
+   first time a chart scrolls into view. */
+@media screen and (prefers-reduced-motion: no-preference){
+  .sdot,.strip-you{transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1),left .45s cubic-bezier(.22,1,.36,1),box-shadow .15s ease}
+  .tl-bar{transform-origin:left center;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+  .tl-x{transition:opacity .3s ease .4s}
+  .fx-join{transform-origin:left center;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+  .fx-dot{transition:opacity .4s ease .25s}
+  .smed{transition:opacity .5s ease .5s}
+  .ev-pre .sdot{opacity:0;transform:translateY(8px) scale(.5)}
+  .ev-pre .tl-bar{transform:scaleX(0)}
+  .ev-pre .tl-x{opacity:0}
+  .ev-pre .fx-join{transform:scaleX(0)}
+  .ev-pre .fx-dot{opacity:0}
+  .ev-pre .smed{opacity:0}
+}
+
+/* ---------- small screens ---------- */
+@media(max-width:919px){
+  .ev-t{font-size:15px}
+  .fx-row{grid-template-columns:112px 1fr 36px;gap:9px}
+  .fx-k{font-size:11.5px}
+  .ev-panel{padding:15px 15px 12px}
+}
+@media(max-width:640px){
+  /* timeline rows: name + years on top, full-width track beneath */
+  .tl-years{grid-template-columns:1fr;height:16px}
+  .tl-years>span:first-child,.tl-years>span:last-child{display:none}
+  .tl-row{grid-template-columns:1fr 58px;grid-template-areas:'name yrs' 'track track';row-gap:5px;padding:7px 0}
+  .tl-name{grid-area:name}
+  .tl-yrs{grid-area:yrs}
+  .tl-track{grid-area:track}
+  .strip-lane{height:50px}
+  .smed span{font-size:8px;padding:2px 6px}
+}

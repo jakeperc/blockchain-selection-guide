@@ -1,0 +1,74 @@
+/* ---------- platform color system ---------- */
+/* Platform identity lives in the column header and nowhere else inside the
+   grid. The cells previously carried the platform hue too, which meant the
+   same rating rendered in nine different colours: a strong fit on Corda
+   (violet) and a strong fit on XRPL (green) are the same score but do not
+   look like it, because equal mix percentages of different hues do not read
+   as equal weight. Comparison along a row is the whole point of the table, so
+   the fills are one accent ramp and the hue is confined to the header rule. */
+.mx-scroll table.mx thead th[data-pf]{color:var(--c);box-shadow:inset 0 -3px 0 var(--c)}
+table.mx td.cell{--c:var(--accent);--cd:var(--accent-deep)}
+table.mx td.cell button.s3{background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--cd);font-weight:700}
+table.mx td.cell button.s2{background:color-mix(in srgb,var(--c) 11%,transparent);color:var(--cd)}
+table.mx td.cell button.s1{background:color-mix(in srgb,var(--c) 5%,transparent);color:var(--ink3)}
+table.mx td.cell button.s0{color:var(--ink3);opacity:.32}
+table.mx td.cell button:hover{filter:brightness(1.06) saturate(1.15);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
+
+/* Crosshair for the active cell. A 12x9 grid loses your place the moment you
+   look away from the cell you selected, so the row and column are marked too.
+   Every highlight is a background-IMAGE layered over whatever background
+   COLOR the element already had. That is deliberate on both counts: the heat
+   tint stays legible underneath, and the sticky header keeps its opaque fill
+   — swapping in a 13%-alpha colour there would let the rows scroll visibly
+   through the column labels. */
+table.mx tbody tr.rowsel td.cell button,
+table.mx td.cell button.colsel,
+table.mx thead th[data-pf].colsel{
+  background-image:linear-gradient(var(--accent-soft),var(--accent-soft));
+}
+table.mx tbody tr.rowsel td.uc{
+  background-image:linear-gradient(var(--accent-soft),var(--accent-soft));
+  color:var(--ink);font-weight:650;
+}
+/* Last, so the selected cell's ring beats both the hover and column shadows. */
+table.mx td.cell button.sel{box-shadow:inset 0 0 0 2px var(--c)}
+.mx-note{border-left:4px solid var(--c,var(--accent))}
+.mx-note .who{color:var(--cd,var(--accent))}
+.mx-legend b{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:2px}
+
+.pf-card{border-top:3px solid var(--c)}
+.pf-card .pf-top{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,transparent),transparent)}
+.pf-code{color:var(--cd);font-weight:600}
+.pf-best b{color:var(--cd)}
+.fitchip.f3{background:var(--c);color:#fff}
+:root[data-theme="dark"] .fitchip.f3{color:#0C111B}
+.fitchip.f2{background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--cd)}
+.fitchip.f1{background:var(--card2);color:var(--ink3)}
+.res-item[data-pf]{border-left:4px solid var(--c)}
+.res-item[data-pf] .res-barwrap i{background:var(--c)}
+.res-item[data-pf] .rn{color:var(--cd)}
+.res-item[data-pf] ul li::marker{color:var(--c)}
+
+/* use-case category badges */
+.uc-kick{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--body);
+  font-size:11px;font-weight:600;letter-spacing:.01em;text-transform:none;
+  padding:2px 9px;border-radius:999px;margin-bottom:6px;
+  color:var(--kd,var(--k));background:color-mix(in srgb,var(--k) 13%,transparent);
+}
+.uc-kick::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+.uc-card.open{border-color:color-mix(in srgb,var(--k) 45%,var(--rule))}
+.uc-card.open .uc-arrow,.uc-head:hover .uc-arrow{background:var(--k);color:#fff}
+:root[data-theme="dark"] .uc-card.open .uc-arrow,
+:root[data-theme="dark"] .uc-head:hover .uc-arrow{color:#0C111B}
+.uc-body h4{color:var(--kd,var(--k))}
+
+/* per-section accent on the number pill */
+#wizard .sec-num{color:var(--cat-fin);background:color-mix(in srgb,var(--cat-fin) 13%,transparent)}
+#matrix .sec-num{color:var(--cat-ops);background:color-mix(in srgb,var(--cat-ops) 13%,transparent)}
+#cases .sec-num{color:var(--cat-pay);background:color-mix(in srgb,var(--cat-pay) 13%,transparent)}
+#platforms .sec-num{color:var(--cat-cap);background:color-mix(in srgb,var(--cat-cap) 13%,transparent)}
+#graveyard .sec-num{color:var(--red);background:var(--red-soft)}
+#mortality .sec-num{color:var(--cat-corp);background:color-mix(in srgb,var(--cat-corp) 13%,transparent)}
+#vendorkit .sec-num{color:var(--cat-inf);background:color-mix(in srgb,var(--cat-inf) 13%,transparent)}
+#method .sec-num{color:var(--ink3);background:var(--card2)}

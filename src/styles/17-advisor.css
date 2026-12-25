@@ -1,0 +1,93 @@
+/* ---------- advisor surfaces: demo CTA, vendor kit, glossary ---------- */
+
+/* ---- masthead demo CTA ----
+   The only element on the page that runs something rather than linking
+   somewhere, so it gets the one solid accent fill. */
+.demo-cta{
+  display:block;width:100%;max-width:560px;text-align:left;margin-top:22px;
+  background:var(--accent);border:none;border-radius:var(--r);
+  padding:14px 18px;box-shadow:var(--sh-md);
+  transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
+}
+.demo-cta:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:var(--sh-md),0 0 0 4px var(--accent-soft)}
+.demo-cta .dc-t{
+  display:block;font-family:var(--disp);font-weight:650;font-size:15.5px;
+  letter-spacing:-.01em;color:#fff;
+}
+.demo-cta .dc-s{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.86)}
+:root[data-theme="dark"] .demo-cta .dc-t{color:#0C111B}
+:root[data-theme="dark"] .demo-cta .dc-s{color:rgba(12,17,27,.78)}
+
+/* ---- journey nudges ---- */
+.nextstep{
+  display:block;margin:14px 0 2px;padding:11px 14px;
+  border:1px dashed color-mix(in srgb,var(--accent) 40%,transparent);
+  border-radius:var(--r-sm);background:var(--accent-soft);
+  font-size:13.5px;font-weight:550;color:var(--accent);text-decoration:none;
+}
+.nextstep:hover{border-style:solid;text-decoration:none}
+.mx-full{margin-left:8px}
+
+/* ---- vendor kit ---- */
+.vk-grid{display:grid;gap:9px}
+.vk-card{border:1px solid var(--rule);border-radius:var(--r);background:var(--card);box-shadow:var(--sh-sm);overflow:hidden}
+.vk-card.open{border-color:color-mix(in srgb,var(--cat-inf) 45%,var(--rule))}
+.vk-head{
+  width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:start;
+  text-align:left;background:transparent;border:none;padding:14px 16px;
+}
+.vk-head:hover{background:var(--card2)}
+.vk-n{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--cat-inf);
+  background:color-mix(in srgb,var(--cat-inf) 12%,transparent);
+  border-radius:var(--r-sm);padding:3px 7px;line-height:1.3;margin-top:1px;
+}
+.vk-q{font-family:var(--disp);font-weight:600;font-size:15px;letter-spacing:-.01em;line-height:1.35;color:var(--ink)}
+.vk-card.open .uc-arrow,.vk-head:hover .uc-arrow{background:var(--cat-inf);color:#fff}
+:root[data-theme="dark"] .vk-card.open .uc-arrow,
+:root[data-theme="dark"] .vk-head:hover .uc-arrow{color:#0C111B}
+.vk-body{display:none;padding:0 16px 16px;font-size:14px;max-width:760px}
+.vk-card.open .vk-body{display:block}
+.vk-body h4{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cat-inf);margin:2px 0 5px}
+.vk-body p{color:var(--ink2);line-height:1.6}
+.vk-ans{display:grid;gap:9px;margin-top:13px}
+@media(min-width:760px){.vk-ans{grid-template-columns:1fr 1fr}}
+.vk-good,.vk-bad{border-radius:var(--r-sm);padding:11px 13px}
+.vk-good{background:var(--green-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 25%,transparent)}
+.vk-bad{background:var(--red-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--red) 25%,transparent)}
+.vk-lbl{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+.vk-good .vk-lbl{color:var(--green)}
+.vk-bad .vk-lbl{color:var(--red)}
+.vk-good p,.vk-bad p{font-size:13px}
+.vk-copy{margin-top:14px}
+
+/* ---- glossary term + popover ---- */
+.dfn{
+  background:none;border:none;padding:0;font:inherit;color:inherit;
+  border-bottom:1px dotted var(--ink3);line-height:inherit;
+}
+.dfn:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.dfn[aria-expanded="true"]{color:var(--accent);border-bottom-style:solid;border-bottom-color:var(--accent)}
+.dfn-pop{
+  position:absolute;z-index:80;background:var(--card);
+  border:1px solid var(--rule);border-radius:var(--r);
+  box-shadow:var(--sh-md);padding:13px 15px;
+}
+.dfn-t{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:5px;
+}
+.dfn-d{font-size:13.5px;line-height:1.55;color:var(--ink2)}
+
+/* Phones: a bottom sheet beats a popover that can't fit anywhere sensible. */
+@media(max-width:640px){
+  .dfn-pop{
+    position:fixed;left:12px;right:12px;bottom:12px;top:auto !important;width:auto !important;
+    border-radius:var(--r-lg);box-shadow:var(--sh-md),0 -8px 40px rgba(0,0,0,.18);
+  }
+  .demo-cta{max-width:none}
+  .vk-head{grid-template-columns:auto 1fr;gap:10px;padding:13px 14px}
+  .vk-head .uc-arrow{grid-column:2;justify-self:end;margin-top:8px}
+  .vk-q{font-size:14.5px}
+  .vk-body{padding:0 14px 14px}
+}

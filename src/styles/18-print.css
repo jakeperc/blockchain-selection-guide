@@ -1,0 +1,85 @@
+/* ---------- print / the Decision Brief ----------
+   Ctrl+P (or the "Print this assessment" button) turns the current state of
+   the page into a clean, light-palette document: interactive chrome gone,
+   charts and heat maps kept in colour, answered assessments intact. */
+@media print{
+  @page{margin:14mm}
+
+  /* Force the light palette regardless of the on-screen theme. The dark block
+     is more specific (:root[data-theme]), so both selectors are pinned here. */
+  :root,:root[data-theme="dark"]{
+    --paper:#FFFFFF; --card:#FFFFFF; --card2:#F1F3F7;
+    --rule:#D8DEE8; --rule-soft:#E7EBF1;
+    --ink:#111826; --ink2:#3D4A62; --ink3:#5C6A84;
+    --accent:#2757D6; --accent-soft:rgba(39,87,214,.10); --accent-ring:rgba(39,87,214,.28);
+    --green:#0B784D; --green-soft:rgba(11,120,77,.10);
+    --red:#BE352F; --red-soft:rgba(190,53,47,.10);
+    --amber:#8A5C00; --amber-soft:rgba(138,92,0,.10);
+    --orange:#A8490F; --orange-soft:rgba(168,73,15,.10);
+    --green-deep:#075C3A;
+    --glowbg:transparent;
+    --sh-sm:none; --sh-md:none;
+    --pf-fabric:#0F8477; --pfd-fabric:#0D6F64;
+    --pf-corda:#7B3FD4; --pfd-corda:#763CCC;
+    --pf-besu:#BE3A72; --pfd-besu:#A73364;
+    --pf-bitcoin:#C2570C; --pfd-bitcoin:#9F470A;
+    --pf-ethereum:#4657C9; --pfd-ethereum:#4555C5;
+    --pf-solana:#A32FB0; --pfd-solana:#992CA5;
+    --pf-hedera:#0A7FA8; --pfd-hedera:#08688A;
+    --pf-stellar:#8A6A00; --pfd-stellar:#7C5F00;
+    --pf-xrpl:#4B7A1F; --pfd-xrpl:#426B1B;
+    --cat-ops:#0F8477; --cat-fin:#4657C9; --cat-pay:#0A7FA8; --cat-cap:#7B3FD4;
+    --cat-inf:#BE3A72; --cat-con:#A32FB0; --cat-sov:#8A6A00; --cat-corp:#C2570C;
+    --catd-ops:#0D6F64; --catd-fin:#4555C5; --catd-pay:#08688A; --catd-cap:#763CCC;
+    --catd-inf:#A73364; --catd-con:#992CA5; --catd-sov:#7C5F00; --catd-corp:#9F470A;
+    color-scheme:light;
+  }
+  html{scroll-padding-top:0}
+  body{background:#fff;font-size:12.5px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+  /* Interactive chrome has no meaning on paper. */
+  nav.stick,.skip,.theme-toggle,
+  .mx-filters,.mx-swipe,.mx-note .copylink,
+  .mort-bar,.mort-demo,.mort-reset,.mort-print,
+  .wiz-back,.wiz-sample,.copylink,
+  .demo-cta,.vk-copy,.dfn-pop,.nextstep,
+  header.mast::before{display:none!important}
+  /* Definitions are a screen affordance; on paper they are just words. */
+  .dfn{border-bottom:none;color:inherit}
+  /* Every kit answer matters on paper — print the accordions open. */
+  .vk-body{display:block}
+  .vk-head .uc-arrow{display:none}
+  .mx-wrap::after{display:none}
+
+  /* An unfinished wizard is a half-filled form, not a finding — drop the whole
+     section unless a verdict is on screen (wizard.js sets data-done). */
+  #wizard:not(:has(#wizCard[data-done])){display:none}
+  #wizCard[data-done] .wiz-top,#wizCard[data-done] .wiz-bar{display:none}
+
+  /* Flatten stickiness and scrolling into plain flow. The reasoning rail is a
+     screen device — on paper the note is just the last thing selected, so it
+     drops below the full-width table instead of beside it. */
+  .mx-scroll{overflow:visible;box-shadow:none}
+  table.mx td.uc,table.mx th.uc,table.mx thead th{position:static}
+  .mort-side{position:static}
+  table.mx{min-width:0}
+  .mx-layout{display:block}
+  .mx-side,.mx-side .mx-note{position:static}
+  .mx-layout table.mx th.uc{width:230px}
+
+  /* Keep meaning-bearing colour; drop decoration. */
+  .panel,.pf-card,.gy-card,.uc-card,.res-item,.mq,.mopt,.mort-panel,.ev-panel,
+  .mx-note,.mort-basis,.gy-lessons,.memo,.wiz-precheck,.vk-card{box-shadow:none}
+
+  /* Sensible page breaks: cards stay whole, headings keep their content. */
+  section{padding:26px 0 2px;break-inside:auto}
+  .sec-head,h2{break-after:avoid}
+  .pf-card,.gy-card,.uc-card,.mq,.res-item,.ev-panel,.mort-panel,
+  .gy-lessons,.mort-basis,.memo,.mx-note,.fx-row,.tl-row,.vk-card{break-inside:avoid}
+  .ev{break-inside:avoid}
+  footer{margin-top:30px;padding:16px 0 0;border-top:1px solid var(--rule)}
+
+  /* Charts print at final state (entrance animation is screen-scoped). */
+  .strip-you span,.smed span{box-shadow:inset 0 0 0 1px var(--rule)}
+}

@@ -1,0 +1,34 @@
+/* ---------- use cases ---------- */
+.uc-grid{display:grid;gap:10px}
+.uc-card{border:1px solid var(--rule);border-radius:var(--r);background:var(--card);box-shadow:var(--sh-sm);overflow:hidden}
+.uc-card.open{border-color:color-mix(in srgb,var(--accent) 40%,var(--rule))}
+.uc-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;background:transparent;border:none;padding:15px 16px}
+.uc-head:hover{background:var(--card2)}
+.uc-head:hover .uc-arrow{background:var(--accent);color:#fff}
+.uc-title{font-family:var(--disp);font-weight:650;font-size:clamp(15.5px,2.4vw,18px);letter-spacing:-.015em;line-height:1.25}
+.uc-kick{font-family:var(--mono);font-size:10px;color:var(--ink3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.uc-arrow{
+  font-size:16px;font-weight:500;color:var(--ink2);
+  width:28px;height:28px;border:none;background:var(--card2);border-radius:999px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .18s ease,background-color .15s ease,color .15s ease;line-height:1;
+}
+.uc-card.open .uc-arrow{transform:rotate(45deg);background:var(--accent);color:#fff}
+.uc-body{display:none;padding:2px 16px 20px;font-size:14px;max-width:760px}
+.uc-card.open .uc-body{display:block}
+.uc-body h4{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:16px 0 5px}
+.uc-body h4:first-child{margin-top:0}
+.uc-body p{color:var(--ink2);margin-bottom:4px}
+.uc-body p b{color:var(--ink)}
+.fitchips{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.fitchip{font-family:var(--mono);font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px}
+.fitchip.f3{color:#fff;background:var(--accent)}
+:root[data-theme="dark"] .fitchip.f3{color:#0C111B}
+.fitchip.f2{color:var(--accent);background:var(--accent-soft)}
+.fitchip.f1{color:var(--ink3);background:var(--card2)}
+.dep{margin-top:6px}
+.dep li{margin:5px 0 5px 2px;list-style:none;color:var(--ink2)}
+.dep .live::before{content:'● ';color:var(--green)}
+.dep .dead::before{content:'✕ ';color:var(--red);font-weight:700}
+.dep .pilot::before{content:'◐ ';color:var(--amber)}
+.fieldnote{margin-top:13px;border-radius:var(--r-sm);background:var(--green-soft);padding:11px 14px;font-size:13px;color:var(--ink2);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 25%,transparent)}

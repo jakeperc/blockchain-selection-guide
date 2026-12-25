@@ -1,0 +1,11 @@
+/* ---------- method / footer ---------- */
+.method-box{max-width:700px;font-size:14px;color:var(--ink2)}
+.method-box p{margin-bottom:12px}
+.method-box b{color:var(--ink)}
+footer{margin-top:84px;border-top:1px solid var(--rule);padding:30px 0 64px;background:var(--card)}
+footer .frow{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:flex-start}
+footer .fbrand{font-family:var(--disp);font-weight:700;font-size:clamp(19px,3vw,25px);letter-spacing:-.03em;line-height:1.12}
+footer .fbrand span{color:var(--accent)}
+footer p{font-size:13px;color:var(--ink3);max-width:480px;margin-top:9px}
+footer .fmeta{font-family:var(--mono);font-size:10.5px;color:var(--ink3);text-align:right;line-height:2.1;letter-spacing:.04em}
+@media(max-width:640px){footer .fmeta{text-align:left}}

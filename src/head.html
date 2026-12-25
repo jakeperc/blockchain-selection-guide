@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Enterprise Blockchain Selection Guide — Which Ledger for Which Problem</title>
+<meta name="description" content="A practical guide to enterprise blockchain platform selection. Nine platforms, twelve problem classes, and a mortality model built from fourteen documented projects — including when the honest answer is a database.">
+<meta name="author" content="Jake Percy">
+<link rel="canonical" href="{{SITE_URL}}">
+<!-- Plain-text description for AI readers; written by tools/llms.js at build. -->
+<link rel="alternate" type="text/markdown" href="llms.txt" title="llms.txt">
+
+<!-- Set before paint so dark-mode users never see a light browser chrome flash.
+     A single tag, rewritten by the theme toggle — media-scoped variants would
+     win over it and strand the manual choice. -->
+<meta name="theme-color" content="#F7F8FA">
+<script>(function(){try{var s=null;try{s=localStorage.getItem('ebsg-theme')}catch(e){}var m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var t=(s==='dark'||s==='light')?s:(m?'dark':'light');document.documentElement.setAttribute('data-theme',t);var el=document.querySelector('meta[name="theme-color"]');if(el)el.setAttribute('content',t==='dark'?'#0C111B':'#F7F8FA');}catch(e){}})();</script>
+
+<!-- Icons. Relative hrefs so the guide works at the domain root or in a
+     subdirectory. The SVG is inlined; iOS ignores SVG and takes the PNG. -->
+<link rel="icon" href="{{FAVICON_SVG}}" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="EBSG">
+
+<!-- Share cards. og:image must be absolute — scrapers do not resolve relatives. -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Jake Percy">
+<meta property="og:title" content="Enterprise Blockchain Selection Guide">
+<meta property="og:description" content="Which ledger for which problem — and how often projects like yours survive. Nine platforms, twelve problem classes, and a mortality model built from fourteen documented projects.">
+<meta property="og:url" content="{{SITE_URL}}">
+<meta property="og:image" content="{{SITE_URL}}og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Enterprise Blockchain Selection Guide — 9 platforms, 12 problem classes, 14-case mortality model.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enterprise Blockchain Selection Guide">
+<meta name="twitter:description" content="Which ledger for which problem — and how often projects like yours survive.">
+<meta name="twitter:image" content="{{SITE_URL}}og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Enterprise Blockchain Selection Guide",
+  "description": "A practical guide to enterprise blockchain platform selection: nine platforms, twelve problem classes, and a mortality model built from fourteen documented projects.",
+  "url": "{{SITE_URL}}",
+  "image": "{{SITE_URL}}og-image.png",
+  "inLanguage": "en",
+  "dateModified": "{{REVISED}}",
+  "author": {
+    "@type": "Person",
+    "name": "Jake Percy",
+    "jobTitle": "Certified Blockchain Expert",
+    "url": "{{SITE_URL}}"
+  },
+  "publisher": { "@type": "Person", "name": "Jake Percy" },
+  "about": [
+    "Enterprise blockchain",
+    "Distributed ledger technology",
+    "Platform selection",
+    "Hyperledger Fabric",
+    "R3 Corda",
+    "Hyperledger Besu"
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Variable axes, not discrete weights: the stylesheet asks for 550 and 650 in
+     places, and static instances would snap those to the nearest cut. Three
+     font files instead of ten, as a bonus. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@500..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">

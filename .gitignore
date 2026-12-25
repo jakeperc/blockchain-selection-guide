@@ -1,0 +1,11 @@
+# Built by `npm run build`; the deploy workflow rebuilds it.
+dist/
+node_modules/
+.cache/
+.vscode/
+.idea/
+.env*
+*.log
+.claude/launch.json
+.DS_Store
+Thumbs.db
