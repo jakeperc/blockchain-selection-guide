@@ -32,19 +32,18 @@ table.mx tbody tr.rowsel td.uc{
 }
 /* Last, so the selected cell's ring beats both the hover and column shadows. */
 table.mx td.cell button.sel{box-shadow:inset 0 0 0 2px var(--c)}
-.mx-note{border-left:4px solid var(--c,var(--accent))}
+.mx-note{background:color-mix(in srgb,var(--c,var(--accent)) 8%,var(--card))}
 .mx-note .who{color:var(--cd,var(--accent))}
 .mx-legend b{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:2px}
 
-.pf-card{border-top:3px solid var(--c)}
-.pf-card .pf-top{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,transparent),transparent)}
+.pf-card{background:color-mix(in srgb,var(--c) 7%,var(--card))}
 .pf-code{color:var(--cd);font-weight:600}
 .pf-best b{color:var(--cd)}
 .fitchip.f3{background:var(--c);color:#fff}
 :root[data-theme="dark"] .fitchip.f3{color:#0C111B}
 .fitchip.f2{background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--cd)}
 .fitchip.f1{background:var(--card2);color:var(--ink3)}
-.res-item[data-pf]{border-left:4px solid var(--c)}
+.res-item[data-pf]{background:color-mix(in srgb,var(--c) 8%,var(--card))}
 .res-item[data-pf] .res-barwrap i{background:var(--c)}
 .res-item[data-pf] .rn{color:var(--cd)}
 .res-item[data-pf] ul li::marker{color:var(--c)}
